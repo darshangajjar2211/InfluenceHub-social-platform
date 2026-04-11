@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Campaign extends Model
+{
+    protected $fillable = [
+        'brand_id', 'title', 'description', 'budget', 'status'
+    ];
+
+    public function brand()
+    {
+        return $this->belongsTo(Brand::class);
+    }
+
+    public function requests()
+    {
+        return $this->hasMany(Request::class);
+    }
+}
