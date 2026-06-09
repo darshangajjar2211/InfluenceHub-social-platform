@@ -3,63 +3,51 @@
 namespace App\Http\Controllers;
 
 use App\Models\Influencer;
+use App\Models\Request as CollabRequest;
+use App\Models\Message;
 use Illuminate\Http\Request;
 
 class InfluencerController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $influencers = Influencer::with('user')->where('approval_status', 'approved')->paginate(12);
+        $categories = \App\Models\Category::all();
+        return view('website.influencers', compact('influencers', 'categories'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function dashboard()
     {
-        //
-    }
+        $user = auth()->user();
+        $influencer = $user->influencer;
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        if (!$influencer) {
+            $stats = ['followers' => 0, 'earnings' => 0, 'active_collabs' => 0];
+            $recentRequests = collect();
+            $unreadMessages = collect();
+            return view('website.dashboard-influencer', compact('stats', 'recentRequests', 'unreadMessages'));
+        }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Influencer $influencer)
-    {
-        //
-    }
+        $active_collabs = CollabRequest::where('influencer_id', $influencer->id)->where('status', 'accepted')->count();
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Influencer $influencer)
-    {
-        //
-    }
+        $stats = [
+            'followers' => $influencer->followers,
+            'earnings' => 124500, // mock earnings for now
+            'active_collabs' => $active_collabs,
+        ];
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Influencer $influencer)
-    {
-        //
-    }
+        $recentRequests = CollabRequest::with(['campaign.brand.user'])
+            ->where('influencer_id', $influencer->id)
+            ->latest()
+            ->take(5)
+            ->get();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Influencer $influencer)
-    {
-        //
+        $unreadMessages = Message::with('sender')
+            ->where('receiver_id', $user->id)
+            ->latest()
+            ->take(3)
+            ->get();
+
+        return view('website.dashboard-influencer', compact('stats', 'recentRequests', 'unreadMessages'));
     }
 }

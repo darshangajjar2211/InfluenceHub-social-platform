@@ -54,56 +54,16 @@
             </div>
             
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                <!-- Category 1 -->
-                <a href="{{ route('website.influencers') }}" class="group hover-lift block">
-                    <div class="bg-indigo-50 rounded-2xl p-6 text-center border border-indigo-100 h-full flex flex-col justify-center items-center transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white">
-                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center text-indigo-500 mb-4 shadow-sm group-hover:text-indigo-600 transition-colors">
-                            <i class="fa-solid fa-shirt text-2xl"></i>
+                @foreach($categories as $category)
+                <a href="{{ route('website.influencers') }}?category={{ $category->name }}" class="group hover-lift block">
+                    <div class="{{ $category->bg_color }} rounded-2xl p-6 text-center h-full flex flex-col justify-center items-center transition-all duration-300 hover:shadow-md">
+                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center {{ $category->text_color }} mb-4 shadow-sm transition-colors">
+                            <i class="{{ $category->icon }} text-2xl"></i>
                         </div>
-                        <h3 class="font-poppins font-semibold text-lg mb-1 group-hover:text-white text-slate-800">Fashion</h3>
-                        <p class="text-sm text-slate-500 group-hover:text-indigo-200">2.4k Creators</p>
+                        <h3 class="font-poppins font-semibold text-lg mb-1 text-slate-800">{{ $category->name }}</h3>
                     </div>
                 </a>
-                <!-- Category 2 -->
-                <a href="{{ route('website.influencers') }}" class="group hover-lift block">
-                    <div class="bg-pink-50 rounded-2xl p-6 text-center border border-pink-100 h-full flex flex-col justify-center items-center transition-all duration-300 group-hover:bg-pink-500 group-hover:text-white">
-                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center text-pink-500 mb-4 shadow-sm group-hover:text-pink-600 transition-colors">
-                            <i class="fa-solid fa-laptop text-2xl"></i>
-                        </div>
-                        <h3 class="font-poppins font-semibold text-lg mb-1 group-hover:text-white text-slate-800">Tech</h3>
-                        <p class="text-sm text-slate-500 group-hover:text-pink-200">1.8k Creators</p>
-                    </div>
-                </a>
-                <!-- Category 3 -->
-                <a href="{{ route('website.influencers') }}" class="group hover-lift block">
-                    <div class="bg-emerald-50 rounded-2xl p-6 text-center border border-emerald-100 h-full flex flex-col justify-center items-center transition-all duration-300 group-hover:bg-emerald-500 group-hover:text-white">
-                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center text-emerald-500 mb-4 shadow-sm group-hover:text-emerald-600 transition-colors">
-                            <i class="fa-solid fa-dumbbell text-2xl"></i>
-                        </div>
-                        <h3 class="font-poppins font-semibold text-lg mb-1 group-hover:text-white text-slate-800">Fitness</h3>
-                        <p class="text-sm text-slate-500 group-hover:text-emerald-200">3.1k Creators</p>
-                    </div>
-                </a>
-                <!-- Category 4 -->
-                <a href="{{ route('website.influencers') }}" class="group hover-lift block">
-                    <div class="bg-purple-50 rounded-2xl p-6 text-center border border-purple-100 h-full flex flex-col justify-center items-center transition-all duration-300 group-hover:bg-purple-600 group-hover:text-white">
-                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center text-purple-500 mb-4 shadow-sm group-hover:text-purple-600 transition-colors">
-                            <i class="fa-solid fa-gamepad text-2xl"></i>
-                        </div>
-                        <h3 class="font-poppins font-semibold text-lg mb-1 group-hover:text-white text-slate-800">Gaming</h3>
-                        <p class="text-sm text-slate-500 group-hover:text-purple-200">4.5k Creators</p>
-                    </div>
-                </a>
-                <!-- Category 5 -->
-                <a href="{{ route('website.influencers') }}" class="group hover-lift block hidden md:block">
-                    <div class="bg-orange-50 rounded-2xl p-6 text-center border border-orange-100 h-full flex flex-col justify-center items-center transition-all duration-300 group-hover:bg-orange-500 group-hover:text-white">
-                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center text-orange-500 mb-4 shadow-sm group-hover:text-orange-500 transition-colors">
-                            <i class="fa-solid fa-burger text-2xl"></i>
-                        </div>
-                        <h3 class="font-poppins font-semibold text-lg mb-1 group-hover:text-white text-slate-800">Food</h3>
-                        <p class="text-sm text-slate-500 group-hover:text-orange-200">1.2k Creators</p>
-                    </div>
-                </a>
+                @endforeach
             </div>
         </div>
     </section>
@@ -122,93 +82,35 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Card 1 -->
+                @foreach($featuredInfluencers as $inf)
+                <!-- Card -->
                 <div class="bg-white rounded-2xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-slate-100 hover-lift card-wrapper flex flex-col">
                     <div class="relative overflow-hidden rounded-xl mb-4 h-56">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400&h=400" alt="Elena Rodriguez" class="w-full h-full object-cover card-hover-scale">
+                        <img src="{{ $inf->image ? asset('storage/' . $inf->image) : 'https://ui-avatars.com/api/?name='.urlencode($inf->user->name) }}" alt="{{ $inf->user->name }}" class="w-full h-full object-cover card-hover-scale">
                         <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold text-indigo-600 flex items-center gap-1 shadow-sm">
                             <i class="fa-solid fa-star text-amber-400"></i> 4.9
                         </div>
                     </div>
                     <div class="flex-grow">
                         <div class="flex justify-between items-start mb-1">
-                            <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">Elena Rodriguez</h3>
+                            <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">{{ $inf->user->name }}</h3>
                             <i class="fa-solid fa-circle-check text-indigo-500 mt-1" title="Verified"></i>
                         </div>
-                        <p class="text-sm text-slate-500 mb-3 block">Fashion & Lifestyle</p>
+                        <p class="text-sm text-slate-500 mb-3 block capitalize">{{ $inf->category ?? 'Creator' }}</p>
                         <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-pink-50 text-pink-600 text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5"><i class="fa-brands fa-instagram"></i> 1.2M</span>
-                            <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5"><i class="fa-brands fa-tiktok"></i> 850K</span>
+                            @php $platform = is_array($inf->platforms) ? $inf->platforms[0] : $inf->platforms; @endphp
+                            <span class="bg-indigo-50 text-indigo-600 text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5 capitalize">
+                                @if(strtolower($platform) == 'instagram') <i class="fa-brands fa-instagram"></i>
+                                @elseif(strtolower($platform) == 'youtube') <i class="fa-brands fa-youtube"></i>
+                                @elseif(strtolower($platform) == 'tiktok') <i class="fa-brands fa-tiktok"></i>
+                                @else <i class="fa-solid fa-globe"></i> @endif
+                                {{ number_format($inf->followers) }}
+                            </span>
                         </div>
                     </div>
-                    <a href="{{ route('website.profile') }}" class="w-full btn-outline py-2.5 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
+                    <a href="{{ route('website.profile', ['id' => $inf->id]) }}" class="w-full btn-outline py-2.5 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
                 </div>
-
-                <!-- Card 2 -->
-                <div class="bg-white rounded-2xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-slate-100 hover-lift card-wrapper flex flex-col">
-                    <div class="relative overflow-hidden rounded-xl mb-4 h-56">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400&h=400" alt="Marcus Chen" class="w-full h-full object-cover card-hover-scale">
-                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold text-indigo-600 flex items-center gap-1 shadow-sm">
-                            <i class="fa-solid fa-star text-amber-400"></i> 5.0
-                        </div>
-                    </div>
-                    <div class="flex-grow">
-                        <div class="flex justify-between items-start mb-1">
-                            <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">Marcus Chen</h3>
-                            <i class="fa-solid fa-circle-check text-indigo-500 mt-1" title="Verified"></i>
-                        </div>
-                        <p class="text-sm text-slate-500 mb-3 block">Tech Reviwer</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-red-50 text-red-600 text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5"><i class="fa-brands fa-youtube"></i> 3.5M</span>
-                            <span class="bg-slate-800 text-white text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5"><i class="fa-brands fa-x-twitter"></i> 500K</span>
-                        </div>
-                    </div>
-                    <a href="{{ route('website.profile') }}" class="w-full btn-outline py-2.5 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="bg-white rounded-2xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-slate-100 hover-lift card-wrapper flex flex-col">
-                    <div class="relative overflow-hidden rounded-xl mb-4 h-56">
-                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=400&h=400" alt="Sarah Jenkins" class="w-full h-full object-cover card-hover-scale">
-                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold text-indigo-600 flex items-center gap-1 shadow-sm">
-                            <i class="fa-solid fa-star text-amber-400"></i> 4.8
-                        </div>
-                    </div>
-                    <div class="flex-grow">
-                        <div class="flex justify-between items-start mb-1">
-                            <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">Sarah Jenkins</h3>
-                            <i class="fa-solid fa-circle-check text-indigo-500 mt-1" title="Verified"></i>
-                        </div>
-                        <p class="text-sm text-slate-500 mb-3 block">Health & Fitness</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-pink-50 text-pink-600 text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5"><i class="fa-brands fa-instagram"></i> 890K</span>
-                            <span class="bg-red-50 text-red-600 text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5"><i class="fa-brands fa-youtube"></i> 1.1M</span>
-                        </div>
-                    </div>
-                    <a href="{{ route('website.profile') }}" class="w-full btn-outline py-2.5 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="bg-white rounded-2xl p-5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-slate-100 hover-lift card-wrapper flex flex-col">
-                    <div class="relative overflow-hidden rounded-xl mb-4 h-56">
-                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400&h=400" alt="Julian Ford" class="w-full h-full object-cover card-hover-scale">
-                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold text-indigo-600 flex items-center gap-1 shadow-sm">
-                            <i class="fa-solid fa-star text-amber-400"></i> 4.7
-                        </div>
-                    </div>
-                    <div class="flex-grow">
-                        <div class="flex justify-between items-start mb-1">
-                            <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">Julian Ford</h3>
-                            <i class="fa-solid fa-circle-check text-indigo-500 mt-1" title="Verified"></i>
-                        </div>
-                        <p class="text-sm text-slate-500 mb-3 block">Travel Vlogger</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-red-50 text-red-600 text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5"><i class="fa-brands fa-youtube"></i> 2.1M</span>
-                            <span class="bg-pink-50 text-pink-600 text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5"><i class="fa-brands fa-instagram"></i> 1.5M</span>
-                        </div>
-                    </div>
-                    <a href="{{ route('website.profile') }}" class="w-full btn-outline py-2.5 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
-                </div>
+                @endforeach
             </div>
             
             <div class="mt-8 text-center md:hidden">
@@ -229,44 +131,24 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Testimonial 1 -->
-                <div class="glass p-8 rounded-2xl relative">
-                    <div class="absolute top-6 right-8 text-indigo-100 opacity-50 text-5xl font-serif">"</div>
+                @foreach($testimonials as $testimonial)
+                <!-- Testimonial -->
+                <div class="glass p-8 rounded-2xl relative {{ $loop->iteration > 2 ? 'hidden lg:block' : '' }}">
+                    <div class="absolute top-6 right-8 {{ $testimonial->quote_color ?? 'text-indigo-100' }} opacity-50 text-5xl font-serif">"</div>
                     <div class="flex items-center gap-4 mb-6">
-                        <img src="https://ui-avatars.com/api/?name=Michael+Scott&background=e0e7ff&color=4f46e5" alt="Avatar" class="w-12 h-12 rounded-full">
+                        @if($testimonial->avatar)
+                            <img src="{{ asset('storage/' . $testimonial->avatar) }}" alt="{{ $testimonial->name }}" class="w-12 h-12 rounded-full object-cover">
+                        @else
+                            <img src="https://ui-avatars.com/api/?name={{ urlencode($testimonial->name) }}&background=e0e7ff&color=4f46e5" alt="{{ $testimonial->name }}" class="w-12 h-12 rounded-full object-cover">
+                        @endif
                         <div>
-                            <h4 class="font-poppins font-bold text-slate-800 text-sm">Michael Scott</h4>
-                            <p class="text-xs text-slate-500">Marketing VP, TechCorp</p>
+                            <h4 class="font-poppins font-bold text-slate-800 text-sm">{{ $testimonial->name }}</h4>
+                            <p class="text-xs text-slate-500">{{ $testimonial->role }}</p>
                         </div>
                     </div>
-                    <p class="text-slate-600 text-sm leading-relaxed italic relative z-10">"We found incredible tech reviewers for our product launch in days instead of months. The campaign ROI was astounding. Highly recommend InfluenceHub!"</p>
+                    <p class="text-slate-600 text-sm leading-relaxed italic relative z-10">"{{ $testimonial->content }}"</p>
                 </div>
-                
-                <!-- Testimonial 2 -->
-                <div class="glass p-8 rounded-2xl relative">
-                    <div class="absolute top-6 right-8 text-pink-100 opacity-50 text-5xl font-serif">"</div>
-                    <div class="flex items-center gap-4 mb-6">
-                        <img src="https://ui-avatars.com/api/?name=Jessica+Alba&background=fce7f3&color=db2777" alt="Avatar" class="w-12 h-12 rounded-full">
-                        <div>
-                            <h4 class="font-poppins font-bold text-slate-800 text-sm">Jessica Alba</h4>
-                            <p class="text-xs text-slate-500">Beauty Brand Owner</p>
-                        </div>
-                    </div>
-                    <p class="text-slate-600 text-sm leading-relaxed italic relative z-10">"The platform's verification ensures we only work with creators who have genuine engagement. It's completely transformed our influencer strategy."</p>
-                </div>
-
-                <!-- Testimonial 3 -->
-                <div class="glass p-8 rounded-2xl relative hidden lg:block">
-                    <div class="absolute top-6 right-8 text-emerald-100 opacity-50 text-5xl font-serif">"</div>
-                    <div class="flex items-center gap-4 mb-6">
-                        <img src="https://ui-avatars.com/api/?name=David+Kim&background=d1fae5&color=059669" alt="Avatar" class="w-12 h-12 rounded-full">
-                        <div>
-                            <h4 class="font-poppins font-bold text-slate-800 text-sm">David Kim</h4>
-                            <p class="text-xs text-slate-500">Fitness Creator (1M+ Followers)</p>
-                        </div>
-                    </div>
-                    <p class="text-slate-600 text-sm leading-relaxed italic relative z-10">"As a creator, InfluenceHub makes managing brand deals effortless. The payments are secure, and I've connected with amazing brands I love."</p>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>

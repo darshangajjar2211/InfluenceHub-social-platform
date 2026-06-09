@@ -17,13 +17,26 @@ RUN a2enmod rewrite
 # Install dependencies
 RUN composer install --no-dev --optimize-autoloader
 
+# Create necessary directories if they don't exist
+RUN mkdir -p /var/www/storage/logs \
+    && mkdir -p /var/www/bootstrap/cache
+
+# Set proper permissions for storage and bootstrap cache
 RUN chmod -R 775 /var/www/storage /var/www/bootstrap/cache
 RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
 
 # Laravel setup (SAFE)
-RUN cp .env.example .env || true
-RUN php artisan key:generate || true
-RUN php artisan config:clear || true
+RUN cp .env.example .env || true \
+
+# Generate app key if not present
+RUN php artisan key:generate --no-interaction || true
+
+# Cache configuration but don't migrate (migrations should run on startup)
+RUN php artisan config:cache || true
 RUN php artisan cache:clear || true
+
+# Build frontend assets if needed
+RUN npm install 2>/dev/null || true
+RUN npm run build 2>/dev/null || true
 
 EXPOSE 80

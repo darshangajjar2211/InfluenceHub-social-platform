@@ -40,72 +40,62 @@
                             </thead>
                             <tbody class="divide-y divide-slate-100">
                                 
+                                @foreach($influencers as $influencer)
                                 <tr class="hover:bg-slate-50/70 transition-colors group">
                                     <td class="px-6 py-4">
                                         <div class="flex items-center gap-3">
-                                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100&h=100" class="w-10 h-10 rounded-full border border-slate-200 object-cover">
+                                            @if($influencer->image)
+                                                <img src="{{ asset('storage/' . $influencer->image) }}" class="w-10 h-10 rounded-full border border-slate-200 object-cover">
+                                            @else
+                                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center text-xs border border-slate-200">
+                                                    {{ strtoupper(substr($influencer->user->name, 0, 2)) }}
+                                                </div>
+                                            @endif
                                             <div>
-                                                <p class="font-semibold text-slate-900">Mia Rodriguez</p>
-                                                <p class="text-xs text-slate-400">@miastyles</p>
+                                                <p class="font-semibold text-slate-900">{{ $influencer->user->name }}</p>
+                                                <p class="text-xs text-slate-400">{{ '@' . $influencer->username }}</p>
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="px-6 py-4"><span class="bg-indigo-50 text-indigo-700 font-medium px-2.5 py-1 rounded-md text-xs border border-indigo-100">Lifestyle</span></td>
+                                    <td class="px-6 py-4"><span class="bg-indigo-50 text-indigo-700 font-medium px-2.5 py-1 rounded-md text-xs border border-indigo-100">{{ ucfirst($influencer->category) }}</span></td>
                                     <td class="px-6 py-4">
-                                        <div class="font-bold text-slate-800">1.4M</div>
+                                        <div class="font-bold text-slate-800">{{ number_format($influencer->followers) }}</div>
                                         <div class="flex gap-1 text-slate-400 mt-1">
-                                            <i data-feather="instagram" class="w-3 h-3 text-pink-500"></i>
-                                            <i data-feather="youtube" class="w-3 h-3 text-red-500"></i>
+                                            @if(strtolower($influencer->platform) == 'instagram')
+                                                <i data-feather="instagram" class="w-3 h-3 text-pink-500"></i>
+                                            @elseif(strtolower($influencer->platform) == 'youtube')
+                                                <i data-feather="youtube" class="w-3 h-3 text-red-500"></i>
+                                            @else
+                                                <span class="text-[10px] uppercase font-bold">{{ $influencer->platform }}</span>
+                                            @endif
                                         </div>
                                     </td>
                                     <td class="px-6 py-4">
                                         <div class="flex items-center gap-1 font-semibold text-slate-800">
-                                            <i data-feather="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> 4.9
+                                            <i data-feather="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> 4.5
                                         </div>
-                                        <div class="text-xs text-slate-400 mt-0.5">142 reviews</div>
+                                        <div class="text-xs text-slate-400 mt-0.5">0 reviews</div>
                                     </td>
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex items-center justify-end gap-2">
+                                            <form action="{{ route('admin.influencers.toggle-featured', $influencer->id) }}" method="POST" class="inline">
+                                                @csrf
+                                                <button type="submit" class="p-1.5 {{ $influencer->is_featured ? 'text-amber-500 bg-amber-50' : 'text-slate-400 hover:text-amber-500 hover:bg-amber-50' }} rounded-lg transition tooltip" title="{{ $influencer->is_featured ? 'Unfeature' : 'Mark as Featured' }}">
+                                                    <i data-feather="star" class="w-4 h-4 {{ $influencer->is_featured ? 'fill-amber-500' : '' }}"></i>
+                                                </button>
+                                            </form>
                                             <button class="bg-white border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 font-medium text-xs px-3 py-1.5 rounded-lg transition shadow-sm" onclick="openModal('editModal')">Edit</button>
                                             <button class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition tooltip" onclick="openModal('deleteInfluencerModal')"><i data-feather="trash-2" class="w-4 h-4"></i></button>
                                         </div>
                                     </td>
                                 </tr>
-
-                                <tr class="hover:bg-slate-50/70 transition-colors group">
-                                    <td class="px-6 py-4">
-                                        <div class="flex items-center gap-3">
-                                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=100&h=100" class="w-10 h-10 rounded-full border border-slate-200 object-cover">
-                                            <div>
-                                                <p class="font-semibold text-slate-900">Jayden Smith</p>
-                                                <p class="text-xs text-slate-400">@techjay</p>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4"><span class="bg-blue-50 text-blue-700 font-medium px-2.5 py-1 rounded-md text-xs border border-blue-100">Technology</span></td>
-                                    <td class="px-6 py-4">
-                                        <div class="font-bold text-slate-800">850K</div>
-                                        <div class="flex gap-1 text-slate-400 mt-1">
-                                            <i data-feather="youtube" class="w-3 h-3 text-red-500"></i>
-                                            <i data-feather="twitter" class="w-3 h-3 text-blue-400"></i>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <div class="flex items-center gap-1 font-semibold text-slate-800">
-                                            <i data-feather="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> 4.7
-                                        </div>
-                                        <div class="text-xs text-slate-400 mt-0.5">94 reviews</div>
-                                    </td>
-                                    <td class="px-6 py-4 text-right">
-                                        <div class="flex items-center justify-end gap-2">
-                                            <button class="bg-white border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 font-medium text-xs px-3 py-1.5 rounded-lg transition shadow-sm">Edit</button>
-                                            <button class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition tooltip"><i data-feather="trash-2" class="w-4 h-4"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
+                                @endforeach
 
                             </tbody>
                         </table>
+                    </div>
+                    
+                    <!-- Pagination -->
                     </div>
                 </div>
 

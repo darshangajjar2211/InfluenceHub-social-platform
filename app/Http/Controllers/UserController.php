@@ -2,64 +2,78 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Show the profile form.
      */
-    public function index()
+    public function profile()
     {
-        //
+        $user = auth()->user();
+        return view('website.profile', compact('user'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Update the user profile.
      */
-    public function create()
+    public function updateProfile(Request $request)
     {
-        //
-    }
+        $user = auth()->user();
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            'password' => 'nullable|string|min:8|confirmed',
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(User $user)
-    {
-        //
-    }
+        $user->name = $request->name;
+        $user->email = $request->email;
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(User $user)
-    {
-        //
-    }
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->password);
+        }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, User $user)
-    {
-        //
-    }
+        $user->save();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(User $user)
-    {
-        //
+        if ($user->role === 'brand') {
+            $request->validate([
+                'company_name' => 'required|string|max:255',
+                'industry' => 'nullable|string|max:255',
+                'website' => 'nullable|url|max:255',
+                'description' => 'nullable|string',
+            ]);
+
+            $brand = $user->brand()->firstOrCreate(['user_id' => $user->id]);
+            $brand->update([
+                'company_name' => $request->company_name,
+                'industry' => $request->industry,
+                'website' => $request->website,
+                'description' => $request->description,
+            ]);
+        } elseif ($user->role === 'influencer') {
+            $request->validate([
+                'category' => 'required|string|max:255',
+                'platform' => 'required|string',
+                'followers' => 'required|numeric',
+                'bio' => 'nullable|string',
+            ]);
+
+            $influencer = $user->influencer()->firstOrCreate(
+                ['user_id' => $user->id],
+                ['username' => strtolower(str_replace(' ', '', $user->name)) . '_' . uniqid()]
+            );
+            $influencer->update([
+                'category' => $request->category,
+                'platform' => $request->platform,
+                'followers' => $request->followers,
+                'bio' => $request->bio,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Profile updated successfully.');
     }
 }

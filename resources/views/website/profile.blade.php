@@ -242,6 +242,86 @@
                         </div>
                         @endif
 
+                        <!-- Edit Profile Form -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mt-8">
+                            <h3 class="font-poppins font-bold text-slate-800 mb-6 flex items-center gap-2">
+                                <i class="fa-solid fa-user-pen text-indigo-500"></i> Edit Profile
+                            </h3>
+
+                            @if(session('success'))
+                                <div class="bg-emerald-50 text-emerald-600 p-3 rounded-lg mb-4 text-sm font-medium">
+                                    {{ session('success') }}
+                                </div>
+                            @endif
+
+                            <form action="{{ route('website.profile.update') }}" method="POST" class="space-y-4">
+                                @csrf
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                                    <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                                    <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                </div>
+
+                                @if($isBrand)
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Company Name</label>
+                                    <input type="text" name="company_name" value="{{ old('company_name', $user->brand->company_name ?? '') }}" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Industry</label>
+                                    <input type="text" name="industry" value="{{ old('industry', $user->brand->industry ?? '') }}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Website URL</label>
+                                    <input type="url" name="website" value="{{ old('website', $user->brand->website ?? '') }}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Description</label>
+                                    <textarea name="description" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm">{{ old('description', $user->brand->description ?? '') }}</textarea>
+                                </div>
+                                @elseif($isInfluencer)
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Category / Niche</label>
+                                    <input type="text" name="category" value="{{ old('category', $user->influencer->category ?? '') }}" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm" placeholder="e.g. Fashion, Tech">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Followers Count</label>
+                                    <input type="number" name="followers" value="{{ old('followers', $user->influencer->followers ?? 0) }}" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Platform</label>
+                                    <select name="platform" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                        @php $currentPlatform = $user->influencer->platform ?? ''; @endphp
+                                        <option value="Instagram" {{ strtolower($currentPlatform) == 'instagram' ? 'selected' : '' }}>Instagram</option>
+                                        <option value="YouTube" {{ strtolower($currentPlatform) == 'youtube' ? 'selected' : '' }}>YouTube</option>
+                                        <option value="TikTok" {{ strtolower($currentPlatform) == 'tiktok' ? 'selected' : '' }}>TikTok</option>
+                                        <option value="Twitter" {{ strtolower($currentPlatform) == 'twitter' ? 'selected' : '' }}>Twitter (X)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Bio</label>
+                                    <textarea name="bio" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm">{{ old('bio', $user->influencer->bio ?? '') }}</textarea>
+                                </div>
+                                @endif
+
+                                <div class="pt-2">
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">New Password (optional)</label>
+                                    <input type="password" name="password" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm" placeholder="Leave blank to keep current">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Confirm New Password</label>
+                                    <input type="password" name="password_confirmation" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                </div>
+
+                                <button type="submit" class="w-full btn-primary py-2.5 rounded-lg text-sm font-semibold mt-4">Save Changes</button>
+                            </form>
+                        </div>
+
                     </div>
                 </div>
 
@@ -323,79 +403,5 @@
             }
         });
     </script>
-<!-- Footer -->
-    <footer class="bg-slate-900 border-t border-slate-800 pt-16 pb-8 text-slate-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-                <div class="col-span-1 md:col-span-1">
-                    <a href="{{ route('website.home') }}" class="font-poppins font-bold text-2xl tracking-tight flex items-center gap-2 mb-4 text-white">
-                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-pink-500 flex items-center justify-center text-white">
-                            <i class="fa-solid fa-bolt text-sm"></i>
-                        </div>
-                        InfluenceHub
-                    </a>
-                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-                        Connecting elite brands with world-class creators for impactful marketing campaigns.
-                    </p>
-                    <div class="flex space-x-4">
-                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-colors"><i class="fa-brands fa-twitter"></i></a>
-                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                
-                <div>
-                    <h4 class="text-white font-poppins font-semibold mb-4">For Brands</h4>
-                    <ul class="space-y-2 text-sm text-slate-400">
-                        <li><a href="{{ route('website.influencers') }}" class="hover:text-white transition-colors">Find Creators</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Post Campaign</a></li>
-                        <li><a href="{{ route('brand.dashboard') }}" class="hover:text-white transition-colors">Brand Dashboard</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-white font-poppins font-semibold mb-4">For Creators</h4>
-                    <ul class="space-y-2 text-sm text-slate-400">
-                        <li><a href="#" class="hover:text-white transition-colors">Join as Creator</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Find Campaigns</a></li>
-                        <li><a href="{{ route('influencer.dashboard') }}" class="hover:text-white transition-colors">Creator Dashboard</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Creator Guidelines</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-white font-poppins font-semibold mb-4">Company</h4>
-                    <ul class="space-y-2 text-sm text-slate-400">
-                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
-                <p>&copy; 2026 InfluenceHub. All rights reserved.</p>
-                <div class="flex space-x-6 mt-4 md:mt-0">
-                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
-                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
-                </div>
-            </div>
-        </div>
-    </footer>
 
-    <script>
-        // Navbar blur on scroll
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('navbar');
-            if (window.scrollY > 20) {
-                nav.classList.add('shadow-sm');
-                nav.classList.replace('bg-white/85', 'bg-white/95');
-            } else {
-                nav.classList.remove('shadow-sm');
-                nav.classList.replace('bg-white/95', 'bg-white/85');
-            }
-        });
-    </script>
 @endsection

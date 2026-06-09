@@ -129,7 +129,7 @@
                         </div>
                     </div>
                     <div class="flex items-end gap-2">
-                        <h3 class="text-2xl font-poppins font-bold text-slate-800">4</h3>
+                        <h3 class="text-2xl font-poppins font-bold text-slate-800">{{ $stats['active_campaigns'] }}</h3>
                     </div>
                 </div>
 
@@ -142,7 +142,7 @@
                         </div>
                     </div>
                     <div class="flex items-end gap-2">
-                        <h3 class="text-2xl font-poppins font-bold text-slate-800">12</h3>
+                        <h3 class="text-2xl font-poppins font-bold text-slate-800">{{ $stats['creators_hired'] }}</h3>
                         <span class="text-emerald-500 text-xs font-semibold mb-1">+2 this week</span>
                     </div>
                 </div>
@@ -156,7 +156,7 @@
                         </div>
                     </div>
                     <div class="flex items-end gap-2">
-                        <h3 class="text-2xl font-poppins font-bold text-slate-800">₹1.8L</h3>
+                        <h3 class="text-2xl font-poppins font-bold text-slate-800">₹{{ number_format($stats['total_spend']) }}</h3>
                     </div>
                 </div>
 
@@ -186,65 +186,30 @@
                     </div>
                     <div class="flex-1 overflow-y-auto p-2">
                         <div class="divide-y divide-slate-100">
-                            <!-- Request 1 -->
+                            @forelse($recentRequests as $collabReq)
                             <div class="p-4 hover:bg-slate-50 transition-colors rounded-xl flex items-center justify-between group">
                                 <div class="flex gap-4 items-center">
-                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150&h=150" class="w-12 h-12 rounded-xl object-cover">
+                                    <img src="{{ $collabReq->influencer->image ? asset('storage/' . $collabReq->influencer->image) : 'https://ui-avatars.com/api/?name='.urlencode($collabReq->influencer->user->name) }}" class="w-12 h-12 rounded-xl object-cover">
                                     <div>
-                                        <h4 class="font-semibold text-slate-800">Elena Rodriguez</h4>
-                                        <p class="text-xs text-slate-500 mt-0.5">Summer Skincare Routine (Reel)</p>
+                                        <h4 class="font-semibold text-slate-800">{{ $collabReq->influencer->user->name }}</h4>
+                                        <p class="text-xs text-slate-500 mt-0.5">{{ $collabReq->campaign->title ?? 'Direct Collab' }}</p>
                                     </div>
                                 </div>
                                 <div class="text-right">
-                                    <span class="bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full text-xs font-bold inline-block mb-1">Pending</span>
-                                    <p class="text-xs font-medium text-slate-500">₹15,000</p>
+                                    @php
+                                        $statusClass = 'bg-amber-100 text-amber-700';
+                                        if($collabReq->status == 'accepted') $statusClass = 'bg-emerald-100 text-emerald-700';
+                                        if($collabReq->status == 'rejected') $statusClass = 'bg-rose-100 text-rose-700';
+                                    @endphp
+                                    <span class="{{ $statusClass }} px-2.5 py-1 rounded-full text-xs font-bold inline-block mb-1 capitalize">{{ $collabReq->status }}</span>
+                                    <p class="text-xs font-medium text-slate-500">₹{{ number_format($collabReq->campaign->budget ?? 0) }}</p>
                                 </div>
                             </div>
-
-                            <!-- Request 2 -->
-                            <div class="p-4 hover:bg-slate-50 transition-colors rounded-xl flex items-center justify-between group">
-                                <div class="flex gap-4 items-center">
-                                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150&h=150" class="w-12 h-12 rounded-xl object-cover">
-                                    <div>
-                                        <h4 class="font-semibold text-slate-800">Sarah Jenkins</h4>
-                                        <p class="text-xs text-slate-500 mt-0.5">Fitness App Promo</p>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <span class="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full text-xs font-bold inline-block mb-1">Accepted</span>
-                                    <p class="text-xs font-medium text-slate-500">₹22,000</p>
-                                </div>
+                            @empty
+                            <div class="p-8 text-center text-slate-500">
+                                <p>No sent requests yet.</p>
                             </div>
-
-                            <!-- Request 3 -->
-                            <div class="p-4 hover:bg-slate-50 transition-colors rounded-xl flex items-center justify-between group">
-                                <div class="flex gap-4 items-center">
-                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150&h=150" class="w-12 h-12 rounded-xl object-cover">
-                                    <div>
-                                        <h4 class="font-semibold text-slate-800">Marcus Chen</h4>
-                                        <p class="text-xs text-slate-500 mt-0.5">Gadget Review Video</p>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <span class="bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full text-xs font-bold inline-block mb-1">In Draft</span>
-                                    <p class="text-xs font-medium text-slate-500">₹45,000</p>
-                                </div>
-                            </div>
-                            
-                            <!-- Request 4 -->
-                            <div class="p-4 hover:bg-slate-50 transition-colors rounded-xl flex items-center justify-between group">
-                                <div class="flex gap-4 items-center">
-                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150&h=150" class="w-12 h-12 rounded-xl object-cover">
-                                    <div>
-                                        <h4 class="font-semibold text-slate-800">Anita Rose</h4>
-                                        <p class="text-xs text-slate-500 mt-0.5">Lipstick Launch Series</p>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <span class="bg-rose-100 text-rose-700 px-2.5 py-1 rounded-full text-xs font-bold inline-block mb-1">Declined</span>
-                                    <p class="text-xs font-medium text-slate-500">₹30,000</p>
-                                </div>
-                            </div>
+                            @endforelse
                         </div>
                     </div>
                 </div>
@@ -258,29 +223,20 @@
                     
                     <div class="p-6 flex-1 overflow-y-auto">
                         <div class="grid grid-cols-2 gap-4">
-                            <!-- Shortlisted Mini Card 1 -->
+                            @forelse($shortlist as $inf)
                             <div class="border border-slate-200 rounded-xl p-3 hover:border-indigo-300 transition-colors text-center group cursor-pointer relative">
-                                <button class="absolute top-2 right-2 text-slate-400 group-hover:text-rose-500 transition-colors"><i class="fa-solid fa-heart"></i></button>
-                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150&h=150" class="w-14 h-14 rounded-full mx-auto object-cover mb-2 border-2 border-white shadow-sm">
-                                <h4 class="font-semibold text-slate-800 text-sm truncate">Julian Ford</h4>
-                                <p class="text-[10px] text-slate-500 uppercase tracking-widest mb-2">Travel</p>
-                                <span class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded-md font-medium"><i class="fa-brands fa-youtube mr-1 text-red-500"></i>2.1M</span>
+                                <button class="absolute top-2 right-2 text-rose-500 group-hover:text-rose-600 transition-colors"><i class="fa-solid fa-heart"></i></button>
+                                <img src="{{ $inf->image ? asset('storage/' . $inf->image) : 'https://ui-avatars.com/api/?name='.urlencode($inf->user->name) }}" class="w-14 h-14 rounded-full mx-auto object-cover mb-2 border-2 border-white shadow-sm">
+                                <h4 class="font-semibold text-slate-800 text-sm truncate">{{ $inf->user->name }}</h4>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-widest mb-2">{{ $inf->category ?? 'General' }}</p>
+                                <span class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded-md font-medium"><i class="fa-brands fa-instagram mr-1 text-pink-500"></i>{{ number_format($inf->followers) }}</span>
                             </div>
-
-                            <!-- Shortlisted Mini Card 2 -->
-                            <div class="border border-slate-200 rounded-xl p-3 hover:border-indigo-300 transition-colors text-center group cursor-pointer relative">
-                                <button class="absolute top-2 right-2 text-slate-400 group-hover:text-rose-500 transition-colors"><i class="fa-solid fa-heart"></i></button>
-                                <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&q=80&w=150&h=150" class="w-14 h-14 rounded-full mx-auto object-cover mb-2 border-2 border-white shadow-sm">
-                                <h4 class="font-semibold text-slate-800 text-sm truncate">Tyler Webb</h4>
-                                <p class="text-[10px] text-slate-500 uppercase tracking-widest mb-2">Gaming</p>
-                                <span class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded-md font-medium"><i class="fa-brands fa-twitch mr-1 text-purple-600"></i>890K</span>
-                            </div>
-                            
-                            <!-- Add New Card -->
-                            <a href="{{ route('website.influencers') }}" class="border-2 border-dashed border-slate-200 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:text-indigo-600 hover:border-indigo-300 hover:bg-slate-50 transition-colors min-h-[160px]">
+                            @empty
+                            <a href="{{ route('website.influencers') }}" class="col-span-2 border-2 border-dashed border-slate-200 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:text-indigo-600 hover:border-indigo-300 hover:bg-slate-50 transition-colors min-h-[160px]">
                                 <i class="fa-solid fa-plus text-2xl mb-2"></i>
                                 <span class="text-sm font-medium">Add to list</span>
                             </a>
+                            @endforelse
                         </div>
                     </div>
                 </div>

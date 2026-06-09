@@ -41,93 +41,58 @@
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
-                                
-                                <tr class="hover:bg-slate-50/70 transition-colors group">
+                                @foreach($users as $user)
+                                <tr class="{{ $user->status == 'banned' ? 'bg-rose-50/30 hover:bg-rose-50/50' : 'hover:bg-slate-50/70' }} transition-colors group">
                                     <td class="px-6 py-4">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 font-bold flex items-center justify-center text-xs">JD</div>
-                                            <span class="font-semibold text-slate-900">Jane Doe</span>
+                                            <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center text-xs border border-slate-200">
+                                                {{ strtoupper(substr($user->name, 0, 2)) }}
+                                            </div>
+                                            <span class="font-semibold text-slate-900">{{ $user->name }}</span>
                                         </div>
                                     </td>
-                                    <td class="px-6 py-4 text-slate-500">jane.doe@example.com</td>
-                                    <td class="px-6 py-4"><span class="bg-indigo-50 text-indigo-700 font-medium px-2.5 py-1 rounded-md text-xs border border-indigo-100">Influencer</span></td>
-                                    <td class="px-6 py-4"><span class="bg-emerald-50 text-emerald-700 font-medium px-2.5 py-1 rounded-md text-xs border border-emerald-100 flex items-center w-fit gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active</span></td>
+                                    <td class="px-6 py-4 text-slate-500">{{ $user->email }}</td>
+                                    <td class="px-6 py-4">
+                                        @if($user->role == 'influencer')
+                                            <span class="bg-indigo-50 text-indigo-700 font-medium px-2.5 py-1 rounded-md text-xs border border-indigo-100">Influencer</span>
+                                        @elseif($user->role == 'brand')
+                                            <span class="bg-blue-50 text-blue-700 font-medium px-2.5 py-1 rounded-md text-xs border border-blue-100">Brand</span>
+                                        @else
+                                            <span class="bg-slate-100 text-slate-700 font-medium px-2.5 py-1 rounded-md text-xs border border-slate-200">{{ ucfirst($user->role) }}</span>
+                                        @endif
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        @if($user->status == 'active')
+                                            <span class="bg-emerald-50 text-emerald-700 font-medium px-2.5 py-1 rounded-md text-xs border border-emerald-100 flex items-center w-fit gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active</span>
+                                        @else
+                                            <span class="bg-rose-50 text-rose-700 font-medium px-2.5 py-1 rounded-md text-xs border border-rose-100 flex items-center w-fit gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Banned</span>
+                                        @endif
+                                    </td>
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex items-center justify-end gap-2">
-                                            <button class="p-1.5 text-slate-400 hover:text-orange-500 hover:bg-orange-50 rounded-lg transition tooltip" title="Ban User" onclick="openModal('banModal')"><i data-feather="shield-off" class="w-4 h-4"></i></button>
-                                            <button class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition tooltip" title="Delete User" onclick="openModal('deleteModal')"><i data-feather="trash-2" class="w-4 h-4"></i></button>
+                                            @if($user->status == 'active')
+                                                <form action="{{ route('admin.users.ban', $user->id) }}" method="POST" class="inline">
+                                                    @csrf
+                                                    <button type="submit" class="p-1.5 text-slate-400 hover:text-orange-500 hover:bg-orange-50 rounded-lg transition tooltip" title="Ban User" onclick="return confirm('Are you sure you want to ban this user?')"><i data-feather="shield-off" class="w-4 h-4"></i></button>
+                                                </form>
+                                            @else
+                                                <form action="{{ route('admin.users.unban', $user->id) }}" method="POST" class="inline">
+                                                    @csrf
+                                                    <button type="submit" class="bg-white border border-slate-200 text-slate-600 hover:text-emerald-600 hover:border-emerald-200 hover:bg-emerald-50 font-medium text-xs px-2.5 py-1.5 rounded-lg transition shadow-sm">Unban</button>
+                                                </form>
+                                            @endif
                                         </div>
                                     </td>
                                 </tr>
-
-                                <tr class="hover:bg-slate-50/70 transition-colors group">
-                                    <td class="px-6 py-4">
-                                        <div class="flex items-center gap-3">
-                                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100&h=100" class="w-8 h-8 rounded-full border border-slate-200 object-cover">
-                                            <span class="font-semibold text-slate-900">Elena Rossi</span>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-500">elena@miastyle.co</td>
-                                    <td class="px-6 py-4"><span class="bg-indigo-50 text-indigo-700 font-medium px-2.5 py-1 rounded-md text-xs border border-indigo-100">Influencer</span></td>
-                                    <td class="px-6 py-4"><span class="bg-emerald-50 text-emerald-700 font-medium px-2.5 py-1 rounded-md text-xs border border-emerald-100 flex items-center w-fit gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active</span></td>
-                                    <td class="px-6 py-4 text-right">
-                                        <div class="flex items-center justify-end gap-2">
-                                            <button class="p-1.5 text-slate-400 hover:text-orange-500 hover:bg-orange-50 rounded-lg transition tooltip"><i data-feather="shield-off" class="w-4 h-4"></i></button>
-                                            <button class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition tooltip"><i data-feather="trash-2" class="w-4 h-4"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-
-                                <tr class="hover:bg-slate-50/70 transition-colors group">
-                                    <td class="px-6 py-4">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 font-bold flex items-center justify-center text-xs">TC</div>
-                                            <span class="font-semibold text-slate-900">TechNova Inc</span>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-500">marketing@technova.io</td>
-                                    <td class="px-6 py-4"><span class="bg-blue-50 text-blue-700 font-medium px-2.5 py-1 rounded-md text-xs border border-blue-100">Brand</span></td>
-                                    <td class="px-6 py-4"><span class="bg-emerald-50 text-emerald-700 font-medium px-2.5 py-1 rounded-md text-xs border border-emerald-100 flex items-center w-fit gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active</span></td>
-                                    <td class="px-6 py-4 text-right">
-                                        <div class="flex items-center justify-end gap-2">
-                                            <button class="p-1.5 text-slate-400 hover:text-orange-500 hover:bg-orange-50 rounded-lg transition tooltip"><i data-feather="shield-off" class="w-4 h-4"></i></button>
-                                            <button class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition tooltip"><i data-feather="trash-2" class="w-4 h-4"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-
-                                <tr class="bg-rose-50/30 hover:bg-rose-50/50 transition-colors group">
-                                    <td class="px-6 py-4">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 font-bold flex items-center justify-center text-xs border border-slate-200">SB</div>
-                                            <span class="font-semibold text-slate-900">SpamBot01</span>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-500">fake123@spam.net</td>
-                                    <td class="px-6 py-4"><span class="bg-indigo-50 text-indigo-700 font-medium px-2.5 py-1 rounded-md text-xs border border-indigo-100">Influencer</span></td>
-                                    <td class="px-6 py-4"><span class="bg-rose-50 text-rose-700 font-medium px-2.5 py-1 rounded-md text-xs border border-rose-100 flex items-center w-fit gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Banned</span></td>
-                                    <td class="px-6 py-4 text-right">
-                                        <div class="flex items-center justify-end gap-2">
-                                            <button class="bg-white border border-slate-200 text-slate-600 hover:text-emerald-600 hover:border-emerald-200 hover:bg-emerald-50 font-medium text-xs px-2.5 py-1.5 rounded-lg transition shadow-sm">Unban</button>
-                                            <button class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition tooltip"><i data-feather="trash-2" class="w-4 h-4"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
+                                @endforeach
 
                             </tbody>
                         </table>
                     </div>
                     
                     <!-- Pagination -->
-                    <div class="p-4 border-t border-slate-100 flex justify-between items-center bg-white">
-                        <span class="text-sm text-slate-500">Showing 1 to 10 of 14,284 entries</span>
-                        <div class="flex gap-1">
-                            <button class="px-3 py-1.5 border border-slate-200 rounded-lg text-sm text-slate-500 hover:bg-slate-50 transition disabled:opacity-50 font-medium bg-white shadow-sm">Prev</button>
-                            <button class="px-3 py-1.5 border border-primary bg-primary rounded-lg text-sm text-white font-medium shadow-sm transition">1</button>
-                            <button class="px-3 py-1.5 border border-slate-200 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition font-medium bg-white">2</button>
-                            <button class="px-3 py-1.5 border border-slate-200 rounded-lg text-sm text-slate-600 hover:bg-slate-50 transition font-medium bg-white">3</button>
-                            <button class="px-3 py-1.5 border border-slate-200 rounded-lg text-sm text-slate-500 hover:bg-slate-50 transition font-medium bg-white shadow-sm">Next</button>
-                        </div>
+                    <div class="p-4 border-t border-slate-100 bg-white">
+                        {{ $users->links() }}
                     </div>
                 </div>
 

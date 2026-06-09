@@ -119,7 +119,7 @@
                         </span>
                     </div>
                     <p class="text-slate-500 text-sm font-medium mb-1">Total Followers</p>
-                    <h3 class="text-2xl font-poppins font-bold text-slate-800">{{ auth()->user()->influencer ? number_format(auth()->user()->influencer->followers) : '0' }}</h3>
+                    <h3 class="text-2xl font-poppins font-bold text-slate-800">{{ number_format($stats['followers']) }}</h3>
                 </div>
 
                 <!-- Stat 2 -->
@@ -133,7 +133,7 @@
                         </span>
                     </div>
                     <p class="text-slate-500 text-sm font-medium mb-1">Monthly Earnings</p>
-                    <h3 class="text-2xl font-poppins font-bold text-slate-800">₹1,24,500</h3>
+                    <h3 class="text-2xl font-poppins font-bold text-slate-800">₹{{ number_format($stats['earnings']) }}</h3>
                 </div>
 
                 <!-- Stat 3 -->
@@ -143,11 +143,11 @@
                             <i class="fa-regular fa-handshake text-xl"></i>
                         </div>
                         <span class="flex items-center text-slate-500 text-sm font-medium bg-slate-100 px-2 py-1 rounded-lg">
-                            New: 3
+                            Active
                         </span>
                     </div>
                     <p class="text-slate-500 text-sm font-medium mb-1">Active Collabs</p>
-                    <h3 class="text-2xl font-poppins font-bold text-slate-800">8</h3>
+                    <h3 class="text-2xl font-poppins font-bold text-slate-800">{{ $stats['active_collabs'] }}</h3>
                 </div>
             </div>
 
@@ -173,54 +173,38 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-sm divide-y divide-slate-100">
+                                    @forelse($recentRequests as $req)
                                     <tr class="hover:bg-slate-50 transition-colors">
                                         <td class="px-6 py-4">
                                             <div class="flex items-center gap-3">
-                                                <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 font-bold">G</div>
-                                                <span class="font-semibold text-slate-800">GlowTech Beauty</span>
+                                                @php $initial = substr($req->campaign->brand->company_name ?? 'B', 0, 1); @endphp
+                                                <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold uppercase">{{ $initial }}</div>
+                                                <span class="font-semibold text-slate-800">{{ $req->campaign->brand->company_name ?? 'Unknown Brand' }}</span>
                                             </div>
                                         </td>
-                                        <td class="px-6 py-4 text-slate-600">Instagram Reel</td>
-                                        <td class="px-6 py-4 font-medium text-slate-800">₹15,000</td>
+                                        <td class="px-6 py-4 text-slate-600">{{ $req->campaign->title ?? 'Direct Request' }}</td>
+                                        <td class="px-6 py-4 font-medium text-slate-800">₹{{ number_format($req->campaign->budget ?? 0) }}</td>
                                         <td class="px-6 py-4">
-                                            <span class="bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full text-xs font-semibold">Pending</span>
+                                            @php
+                                                $statusClass = 'bg-amber-100 text-amber-700';
+                                                if($req->status == 'accepted') $statusClass = 'bg-emerald-100 text-emerald-700';
+                                                if($req->status == 'rejected') $statusClass = 'bg-rose-100 text-rose-700';
+                                            @endphp
+                                            <span class="{{ $statusClass }} px-2.5 py-1 rounded-full text-xs font-semibold capitalize">{{ $req->status }}</span>
                                         </td>
                                         <td class="px-6 py-4 text-right">
+                                            @if($req->status === 'pending')
                                             <button class="bg-indigo-50 text-indigo-600 px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-indigo-100 transition-colors">Review</button>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50 transition-colors">
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center gap-3">
-                                                <div class="w-8 h-8 rounded-lg bg-sky-100 flex items-center justify-center text-sky-600 font-bold">A</div>
-                                                <span class="font-semibold text-slate-800">Aura Fashion</span>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4 text-slate-600">TikTok Video Series</td>
-                                        <td class="px-6 py-4 font-medium text-slate-800">₹32,000</td>
-                                        <td class="px-6 py-4">
-                                            <span class="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full text-xs font-semibold">Accepted</span>
-                                        </td>
-                                        <td class="px-6 py-4 text-right">
+                                            @else
                                             <button class="text-slate-400 hover:text-indigo-600 transition-colors"><i class="fa-solid fa-ellipsis-vertical text-lg"></i></button>
+                                            @endif
                                         </td>
                                     </tr>
-                                    <tr class="hover:bg-slate-50 transition-colors">
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center gap-3">
-                                                <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">Z</div>
-                                                <span class="font-semibold text-slate-800">Zeno Athletics</span>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4 text-slate-600">Youtube Integration</td>
-                                        <td class="px-6 py-4 font-medium text-slate-800">₹20,000</td>
-                                        <td class="px-6 py-4">
-                                            <span class="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full text-xs font-semibold">In Progress</span>
-                                        </td>
-                                        <td class="px-6 py-4 text-right">
-                                            <button class="text-slate-400 hover:text-indigo-600 transition-colors"><i class="fa-solid fa-ellipsis-vertical text-lg"></i></button>
-                                        </td>
+                                    @empty
+                                    <tr>
+                                        <td colspan="5" class="px-6 py-8 text-center text-slate-500">No recent requests found.</td>
                                     </tr>
+                                    @endforelse
                                 </tbody>
                             </table>
                         </div>
@@ -244,36 +228,26 @@
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
                         <div class="p-5 border-b border-slate-100 flex justify-between items-center">
                             <h3 class="font-poppins font-bold text-slate-800">Unread Messages</h3>
-                            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+                            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-0.5 rounded-full">{{ $unreadMessages->count() }}</span>
                         </div>
                         <div class="divide-y divide-slate-100">
-                            <!-- Msg 1 -->
+                            @forelse($unreadMessages as $msg)
                             <div class="p-4 flex gap-3 hover:bg-slate-50 transition-colors cursor-pointer">
                                 <div class="w-10 h-10 rounded-full bg-slate-200 flex-shrink-0 relative">
-                                    <img src="https://ui-avatars.com/api/?name=Sarah+J" class="w-full h-full rounded-full">
+                                    <img src="https://ui-avatars.com/api/?name={{ urlencode($msg->sender->name) }}" class="w-full h-full rounded-full">
                                     <span class="absolute right-0 bottom-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex justify-between items-center mb-0.5">
-                                        <p class="font-semibold text-sm text-slate-800 truncate">Sarah @ GlowTech</p>
-                                        <span class="text-xs text-indigo-600 font-medium whitespace-nowrap">2m ago</span>
+                                        <p class="font-semibold text-sm text-slate-800 truncate">{{ $msg->sender->name }}</p>
+                                        <span class="text-xs text-indigo-600 font-medium whitespace-nowrap">{{ $msg->created_at->diffForHumans() }}</span>
                                     </div>
-                                    <p class="text-xs text-slate-600 font-medium truncate">Hey Elena! We loved your recent post and would like to...</p>
+                                    <p class="text-xs text-slate-600 font-medium truncate">{{ $msg->content }}</p>
                                 </div>
                             </div>
-                            <!-- Msg 2 -->
-                            <div class="p-4 flex gap-3 hover:bg-slate-50 transition-colors cursor-pointer opacity-70">
-                                <div class="w-10 h-10 rounded-full bg-slate-200 flex-shrink-0 relative">
-                                    <img src="https://ui-avatars.com/api/?name=Mark+M" class="w-full h-full rounded-full">
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex justify-between items-center mb-0.5">
-                                        <p class="font-semibold text-sm text-slate-800 truncate">Mark @ Zeno</p>
-                                        <span class="text-xs text-slate-400 whitespace-nowrap">Yesterday</span>
-                                    </div>
-                                    <p class="text-xs text-slate-500 truncate">The script looks perfect. Let's proceed with shooting.</p>
-                                </div>
-                            </div>
+                            @empty
+                            <div class="p-4 text-center text-slate-500 text-sm">No new messages.</div>
+                            @endforelse
                         </div>
                         <a href="#" class="block p-3 text-center text-sm font-medium text-indigo-600 hover:bg-indigo-50 transition-colors border-t border-slate-100">See all messages</a>
                     </div>

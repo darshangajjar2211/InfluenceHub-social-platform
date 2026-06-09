@@ -37,12 +37,28 @@
             </a>
             <a href="{{ route('admin.approvals') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ request()->routeIs('admin.approvals') ? 'bg-primary/10 text-white font-medium' : 'hover:bg-slate-800 hover:text-white transition' }} group">
                 <i data-feather="check-circle" class="w-5 h-5 {{ request()->routeIs('admin.approvals') ? 'text-primary' : 'text-slate-500 group-hover:text-slate-400' }}"></i>
-                Approvals
-                <span class="ml-auto bg-pink-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">12</span>
+                Influencer Approvals
+            </a>
+            <a href="{{ route('admin.brands') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ request()->routeIs('admin.brands') ? 'bg-primary/10 text-white font-medium' : 'hover:bg-slate-800 hover:text-white transition' }} group">
+                <i data-feather="briefcase" class="w-5 h-5 {{ request()->routeIs('admin.brands') ? 'text-primary' : 'text-slate-500 group-hover:text-slate-400' }}"></i>
+                Brands
+            </a>
+            <a href="{{ route('admin.brand-approvals') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ request()->routeIs('admin.brand-approvals') ? 'bg-primary/10 text-white font-medium' : 'hover:bg-slate-800 hover:text-white transition' }} group">
+                <i data-feather="check-square" class="w-5 h-5 {{ request()->routeIs('admin.brand-approvals') ? 'text-primary' : 'text-slate-500 group-hover:text-slate-400' }}"></i>
+                Brand Approvals
             </a>
             <a href="{{ route('admin.messages') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ request()->routeIs('admin.messages') ? 'bg-primary/10 text-white font-medium' : 'hover:bg-slate-800 hover:text-white transition' }} group">
                 <i data-feather="message-square" class="w-5 h-5 {{ request()->routeIs('admin.messages') ? 'text-primary' : 'text-slate-500 group-hover:text-slate-400' }}"></i>
                 Messages
+            </a>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 mt-4">Content</div>
+            <a href="{{ route('admin.categories.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ request()->routeIs('admin.categories.*') ? 'bg-primary/10 text-white font-medium' : 'hover:bg-slate-800 hover:text-white transition' }} group">
+                <i data-feather="grid" class="w-5 h-5 {{ request()->routeIs('admin.categories.*') ? 'text-primary' : 'text-slate-500 group-hover:text-slate-400' }}"></i>
+                Categories
+            </a>
+            <a href="{{ route('admin.testimonials.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl {{ request()->routeIs('admin.testimonials.*') ? 'bg-primary/10 text-white font-medium' : 'hover:bg-slate-800 hover:text-white transition' }} group">
+                <i data-feather="message-circle" class="w-5 h-5 {{ request()->routeIs('admin.testimonials.*') ? 'text-primary' : 'text-slate-500 group-hover:text-slate-400' }}"></i>
+                Testimonials
             </a>
         </nav>
     </div>

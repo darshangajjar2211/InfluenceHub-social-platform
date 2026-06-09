@@ -27,8 +27,7 @@
                             <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><i data-feather="users" class="w-4 h-4"></i></div>
                         </div>
                         <div>
-                            <h3 class="text-3xl font-bold text-slate-900 tracking-tight">14,284</h3>
-                            <p class="text-emerald-500 text-xs font-semibold mt-1 flex items-center gap-1"><i data-feather="trending-up" class="w-3 h-3"></i> +12.5% vs last month</p>
+                            <h3 class="text-3xl font-bold text-slate-900 tracking-tight">{{ number_format($totalUsers) }}</h3>
                         </div>
                     </div>
                     <!-- Card 2 -->
@@ -38,8 +37,7 @@
                             <div class="w-8 h-8 rounded-lg bg-indigo-50 text-primary flex items-center justify-center shrink-0"><i data-feather="star" class="w-4 h-4"></i></div>
                         </div>
                         <div>
-                            <h3 class="text-3xl font-bold text-slate-900 tracking-tight">4,150</h3>
-                            <p class="text-emerald-500 text-xs font-semibold mt-1 flex items-center gap-1"><i data-feather="trending-up" class="w-3 h-3"></i> +8.2% vs last month</p>
+                            <h3 class="text-3xl font-bold text-slate-900 tracking-tight">{{ number_format($influencersCount) }}</h3>
                         </div>
                     </div>
                     <!-- Card 3 -->
@@ -49,8 +47,7 @@
                             <div class="w-8 h-8 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center shrink-0"><i data-feather="briefcase" class="w-4 h-4"></i></div>
                         </div>
                         <div>
-                            <h3 class="text-3xl font-bold text-slate-900 tracking-tight">1,820</h3>
-                            <p class="text-emerald-500 text-xs font-semibold mt-1 flex items-center gap-1"><i data-feather="trending-up" class="w-3 h-3"></i> +2.4% vs last month</p>
+                            <h3 class="text-3xl font-bold text-slate-900 tracking-tight">{{ number_format($activeBrandsCount) }}</h3>
                         </div>
                     </div>
                     <!-- Card 4 -->
@@ -60,8 +57,8 @@
                             <div class="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center shrink-0"><i data-feather="link-2" class="w-4 h-4"></i></div>
                         </div>
                         <div>
-                            <h3 class="text-3xl font-bold text-slate-900 tracking-tight">8,542</h3>
-                            <p class="text-slate-400 text-xs font-medium mt-1">In the last 30 days</p>
+                            <h3 class="text-3xl font-bold text-slate-900 tracking-tight">{{ number_format($collabRequests) }}</h3>
+                            <p class="text-slate-400 text-xs font-medium mt-1">Total</p>
                         </div>
                     </div>
                 </div>

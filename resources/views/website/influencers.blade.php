@@ -40,26 +40,12 @@
                     <div class="mb-6">
                         <h3 class="font-semibold text-slate-700 mb-3 text-sm uppercase tracking-wide">Category</h3>
                         <div class="space-y-2.5">
+                            @foreach($categories as $category)
                             <label class="flex items-center">
-                                <input type="checkbox" class="form-checkbox text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 h-4 w-4" checked>
-                                <span class="ml-3 text-sm text-slate-600">Fashion (2.4k)</span>
+                                <input type="checkbox" name="categories[]" value="{{ $category->name }}" class="form-checkbox text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 h-4 w-4" {{ request('category') == $category->name ? 'checked' : '' }}>
+                                <span class="ml-3 text-sm text-slate-600">{{ $category->name }}</span>
                             </label>
-                            <label class="flex items-center">
-                                <input type="checkbox" class="form-checkbox text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 h-4 w-4">
-                                <span class="ml-3 text-sm text-slate-600">Tech (1.8k)</span>
-                            </label>
-                            <label class="flex items-center">
-                                <input type="checkbox" class="form-checkbox text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 h-4 w-4" checked>
-                                <span class="ml-3 text-sm text-slate-600">Fitness (3.1k)</span>
-                            </label>
-                            <label class="flex items-center">
-                                <input type="checkbox" class="form-checkbox text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 h-4 w-4">
-                                <span class="ml-3 text-sm text-slate-600">Gaming (4.5k)</span>
-                            </label>
-                            <label class="flex items-center">
-                                <input type="checkbox" class="form-checkbox text-indigo-600 rounded border-slate-300 focus:ring-indigo-500 h-4 w-4">
-                                <span class="ml-3 text-sm text-slate-600">Food (1.2k)</span>
-                            </label>
+                            @endforeach
                         </div>
                     </div>
 
@@ -131,155 +117,47 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Card 1 -->
+                    @forelse($influencers as $inf)
+                    <!-- Card -->
                     <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200 hover:border-indigo-100 transition-all duration-300 card-wrapper flex flex-col">
                         <div class="relative overflow-hidden rounded-xl mb-4 h-48">
-                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400&h=400" alt="Elena Rodriguez" class="w-full h-full object-cover card-hover-scale">
+                            <img src="{{ $inf->image ? asset('storage/' . $inf->image) : 'https://ui-avatars.com/api/?name='.urlencode($inf->user->name) }}" alt="{{ $inf->user->name }}" class="w-full h-full object-cover card-hover-scale">
                             <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold text-indigo-600 shadow-sm flex items-center gap-1">
                                 <i class="fa-solid fa-star text-amber-400"></i> 4.9
                             </div>
                         </div>
                         <div class="flex flex-col flex-grow">
                             <div class="flex justify-between items-start mb-1">
-                                <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">Elena Rodriguez</h3>
+                                <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">{{ $inf->user->name }}</h3>
                                 <i class="fa-solid fa-circle-check text-indigo-500 mt-1" title="Verified"></i>
                             </div>
-                            <p class="text-sm text-slate-500 mb-3">Fashion & Lifestyle</p>
+                            <p class="text-sm text-slate-500 mb-3 capitalize">{{ $inf->category ?? 'General' }}</p>
                             <div class="flex flex-wrap gap-2 mb-5">
-                                <span class="bg-pink-50 text-pink-600 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-instagram mr-1"></i> 1.2M</span>
-                                <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-tiktok mr-1"></i> 850K</span>
+                                <span class="bg-indigo-50 text-indigo-600 text-xs px-2.5 py-1 rounded-md font-medium capitalize flex items-center gap-1">
+                                    @php $platform = is_array($inf->platforms) ? $inf->platforms[0] : $inf->platforms; @endphp
+                                    @if(strtolower($platform) == 'instagram') <i class="fa-brands fa-instagram"></i>
+                                    @elseif(strtolower($platform) == 'youtube') <i class="fa-brands fa-youtube"></i>
+                                    @else <i class="fa-solid fa-globe"></i> @endif
+                                    {{ number_format($inf->followers) }}
+                                </span>
                             </div>
-                            <a href="{{ route('website.profile') }}" class="w-full btn-outline py-2 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
+                            <a href="{{ route('website.profile', ['id' => $inf->id]) }}" class="w-full btn-outline py-2 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
                         </div>
                     </div>
-
-                    <!-- Card 2 -->
-                    <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200 hover:border-indigo-100 transition-all duration-300 card-wrapper flex flex-col">
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48">
-                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400&h=400" alt="Marcus Chen" class="w-full h-full object-cover card-hover-scale">
-                            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold text-indigo-600 shadow-sm flex items-center gap-1">
-                                <i class="fa-solid fa-star text-amber-400"></i> 5.0
-                            </div>
-                        </div>
-                        <div class="flex flex-col flex-grow">
-                            <div class="flex justify-between items-start mb-1">
-                                <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">Marcus Chen</h3>
-                                <i class="fa-solid fa-circle-check text-indigo-500 mt-1" title="Verified"></i>
-                            </div>
-                            <p class="text-sm text-slate-500 mb-3">Tech Reviewer</p>
-                            <div class="flex flex-wrap gap-2 mb-5">
-                                <span class="bg-red-50 text-red-600 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-youtube mr-1"></i> 3.5M</span>
-                                <span class="bg-slate-800 text-white text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-x-twitter mr-1"></i> 500K</span>
-                            </div>
-                            <a href="profile" class="w-full btn-outline py-2 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
-                        </div>
+                    @empty
+                    <div class="col-span-full py-12 text-center text-slate-500">
+                        <i class="fa-solid fa-users-slash text-4xl mb-3 text-slate-300"></i>
+                        <p class="text-lg">No creators found matching your criteria.</p>
                     </div>
-
-                    <!-- Card 3 -->
-                    <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200 hover:border-indigo-100 transition-all duration-300 card-wrapper flex flex-col">
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48">
-                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=400&h=400" alt="Sarah Jenkins" class="w-full h-full object-cover card-hover-scale">
-                            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold text-indigo-600 shadow-sm flex items-center gap-1">
-                                <i class="fa-solid fa-star text-amber-400"></i> 4.8
-                            </div>
-                        </div>
-                        <div class="flex flex-col flex-grow">
-                            <div class="flex justify-between items-start mb-1">
-                                <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">Sarah Jenkins</h3>
-                                <i class="fa-solid fa-circle-check text-indigo-500 mt-1" title="Verified"></i>
-                            </div>
-                            <p class="text-sm text-slate-500 mb-3">Health & Fitness</p>
-                            <div class="flex flex-wrap gap-2 mb-5">
-                                <span class="bg-pink-50 text-pink-600 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-instagram mr-1"></i> 890K</span>
-                                <span class="bg-red-50 text-red-600 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-youtube mr-1"></i> 1.1M</span>
-                            </div>
-                            <a href="{{ route('website.profile') }}" class="w-full btn-outline py-2 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
-                        </div>
-                    </div>
-
-                    <!-- Card 4 -->
-                    <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200 hover:border-indigo-100 transition-all duration-300 card-wrapper flex flex-col">
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48">
-                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400&h=400" alt="Julian Ford" class="w-full h-full object-cover card-hover-scale">
-                            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold text-indigo-600 shadow-sm flex items-center gap-1">
-                                <i class="fa-solid fa-star text-amber-400"></i> 4.7
-                            </div>
-                        </div>
-                        <div class="flex flex-col flex-grow">
-                            <div class="flex justify-between items-start mb-1">
-                                <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">Julian Ford</h3>
-                                <i class="fa-solid fa-circle-check text-indigo-500 mt-1" title="Verified"></i>
-                            </div>
-                            <p class="text-sm text-slate-500 mb-3">Travel Vlogger</p>
-                            <div class="flex flex-wrap gap-2 mb-5">
-                                <span class="bg-red-50 text-red-600 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-youtube mr-1"></i> 2.1M</span>
-                                <span class="bg-pink-50 text-pink-600 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-instagram mr-1"></i> 1.5M</span>
-                            </div>
-                            <a href="{{ route('website.profile') }}" class="w-full btn-outline py-2 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
-                        </div>
-                    </div>
-
-                    <!-- Card 5 -->
-                    <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200 hover:border-indigo-100 transition-all duration-300 card-wrapper flex flex-col">
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48">
-                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400&h=400" alt="Anita Rose" class="w-full h-full object-cover card-hover-scale">
-                            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold text-indigo-600 shadow-sm flex items-center gap-1">
-                                <i class="fa-solid fa-star text-amber-400"></i> 4.9
-                            </div>
-                        </div>
-                        <div class="flex flex-col flex-grow">
-                            <div class="flex justify-between items-start mb-1">
-                                <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">Anita Rose</h3>
-                                <i class="fa-solid fa-circle-check text-indigo-500 mt-1" title="Verified"></i>
-                            </div>
-                            <p class="text-sm text-slate-500 mb-3">Makeup Artist</p>
-                            <div class="flex flex-wrap gap-2 mb-5">
-                                <span class="bg-pink-50 text-pink-600 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-instagram mr-1"></i> 3.2M</span>
-                                <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-tiktok mr-1"></i> 4.1M</span>
-                            </div>
-                            <a href="{{ route('website.profile') }}" class="w-full btn-outline py-2 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
-                        </div>
-                    </div>
-
-                    <!-- Card 6 -->
-                    <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200 hover:border-indigo-100 transition-all duration-300 card-wrapper flex flex-col">
-                        <div class="relative overflow-hidden rounded-xl mb-4 h-48">
-                            <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&q=80&w=400&h=400" alt="Tyler Webb" class="w-full h-full object-cover card-hover-scale">
-                            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold text-indigo-600 shadow-sm flex items-center gap-1">
-                                <i class="fa-solid fa-star text-amber-400"></i> 4.6
-                            </div>
-                        </div>
-                        <div class="flex flex-col flex-grow">
-                            <div class="flex justify-between items-start mb-1">
-                                <h3 class="font-poppins font-bold text-lg text-slate-800 truncate">Tyler Webb</h3>
-                                <i class="fa-solid fa-circle-check text-slate-300 mt-1" title="Unverified"></i>
-                            </div>
-                            <p class="text-sm text-slate-500 mb-3">Gamer & Streamer</p>
-                            <div class="flex flex-wrap gap-2 mb-5">
-                                <span class="bg-purple-50 text-purple-600 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-twitch mr-1"></i> 890K</span>
-                                <span class="bg-red-50 text-red-600 text-xs px-2.5 py-1 rounded-md font-medium"><i class="fa-brands fa-youtube mr-1"></i> 1.2M</span>
-                            </div>
-                            <a href="{{ route('website.profile') }}" class="w-full btn-outline py-2 rounded-xl font-medium text-sm text-center block mt-auto">View Profile</a>
-                        </div>
-                    </div>
+                    @endforelse
                 </div>
 
                 <!-- Pagination -->
+                @if($influencers->hasPages())
                 <div class="mt-10 flex justify-center">
-                    <nav class="flex items-center gap-2">
-                        <button class="w-10 h-10 rounded-lg flex items-center justify-center border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-indigo-600 transition-colors bg-white">
-                            <i class="fa-solid fa-chevron-left text-sm"></i>
-                        </button>
-                        <button class="w-10 h-10 rounded-lg flex items-center justify-center bg-indigo-600 text-white font-medium shadow-sm ring-2 ring-indigo-200 ring-offset-1">1</button>
-                        <button class="w-10 h-10 rounded-lg flex items-center justify-center border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-indigo-600 font-medium transition-colors bg-white">2</button>
-                        <button class="w-10 h-10 rounded-lg flex items-center justify-center border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-indigo-600 font-medium transition-colors bg-white">3</button>
-                        <span class="text-slate-400 px-1">...</span>
-                        <button class="w-10 h-10 rounded-lg flex items-center justify-center border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-indigo-600 font-medium transition-colors bg-white">8</button>
-                        <button class="w-10 h-10 rounded-lg flex items-center justify-center border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-indigo-600 transition-colors bg-white">
-                            <i class="fa-solid fa-chevron-right text-sm"></i>
-                        </button>
-                    </nav>
+                    {{ $influencers->links() }}
                 </div>
+                @endif
 
             </div>
         </div>

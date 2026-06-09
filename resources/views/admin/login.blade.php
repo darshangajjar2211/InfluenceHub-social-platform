@@ -81,8 +81,8 @@
             <p class="text-xs text-slate-400 font-medium flex items-center justify-center gap-2 mb-4 bg-slate-100 py-1.5 px-3 rounded-full border border-slate-200">
                 <i class="fa-solid fa-shield-halved text-slate-500"></i> Authorized Personnel Only
             </p>
-            <a href="{{ route('website.home') }}" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors">
-                &larr; Return to Public Website
+            <a href="{{ route('admin.register') }}" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors">
+                &larr; Want to create an account? Register here.
             </a>
         </div>
     </div>

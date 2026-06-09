@@ -30,88 +30,47 @@
                             </thead>
                             <tbody class="divide-y divide-slate-100">
                                 
-                                <tr class="bg-orange-50/20 hover:bg-orange-50/40 transition-colors border-l-4 border-l-orange-400 group">
+                                @forelse($messages as $msg)
+                                <tr class="{{ $msg->is_flagged ? 'bg-orange-50/20 hover:bg-orange-50/40 border-l-4 border-l-orange-400' : 'hover:bg-slate-50/70 border-l-4 border-l-transparent' }} transition-colors group">
                                     <td class="px-6 py-4">
                                         <div class="flex flex-col">
-                                            <span class="font-semibold text-slate-900">User_1294</span>
-                                            <span class="text-[10px] text-slate-400 font-medium">Brand Account</span>
+                                            <span class="font-semibold text-slate-900">{{ $msg->sender->name ?? 'Unknown' }}</span>
+                                            <span class="text-[10px] text-slate-400 font-medium capitalize">{{ $msg->sender->role ?? 'User' }}</span>
                                         </div>
                                     </td>
                                     <td class="px-6 py-4">
                                         <div class="flex flex-col">
-                                            <span class="font-semibold text-slate-900">Mia Rodriguez</span>
-                                            <span class="text-[10px] text-slate-400 font-medium">Influencer</span>
+                                            <span class="font-semibold text-slate-900">{{ $msg->receiver->name ?? 'Unknown' }}</span>
+                                            <span class="text-[10px] text-slate-400 font-medium capitalize">{{ $msg->receiver->role ?? 'User' }}</span>
                                         </div>
                                     </td>
                                     <td class="px-6 py-4">
                                         <div class="flex items-start gap-2 max-w-sm">
-                                            <i data-feather="alert-triangle" class="w-4 h-4 text-orange-500 shrink-0 mt-0.5" title="Auto-flagged: Contact info sharing"></i>
-                                            <p class="truncate text-slate-800">Please email me directly at my personal address so we can bypass the fee...</p>
+                                            @if($msg->is_flagged)
+                                                <i data-feather="alert-triangle" class="w-4 h-4 text-orange-500 shrink-0 mt-0.5" title="Flagged"></i>
+                                            @endif
+                                            <p class="truncate {{ $msg->is_flagged ? 'text-slate-800' : 'text-slate-600' }}">{{ $msg->content }}</p>
                                         </div>
                                     </td>
-                                    <td class="px-6 py-4 text-slate-400 text-xs whitespace-nowrap">Mar 24, 10:42 AM</td>
+                                    <td class="px-6 py-4 text-slate-400 text-xs whitespace-nowrap">{{ $msg->created_at->format('M d, h:i A') }}</td>
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex items-center justify-end gap-2 text-xs">
-                                            <button class="bg-white border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 font-medium px-3 py-1.5 rounded-lg transition shadow-sm">Review</button>
-                                            <button class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition tooltip"><i data-feather="trash-2" class="w-4 h-4"></i></button>
+                                            <form action="{{ route('admin.messages.review', $msg->id) }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="bg-white border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 font-medium px-3 py-1.5 rounded-lg transition shadow-sm">Review / Clear Flag</button>
+                                            </form>
                                         </div>
                                     </td>
                                 </tr>
-
-                                <tr class="hover:bg-slate-50/70 transition-colors border-l-4 border-l-transparent group">
-                                    <td class="px-6 py-4">
-                                        <div class="flex flex-col">
-                                            <span class="font-semibold text-slate-900">TechNova Inc</span>
-                                            <span class="text-[10px] text-slate-400 font-medium">Brand Account</span>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <div class="flex flex-col">
-                                            <span class="font-semibold text-slate-900">David Ross</span>
-                                            <span class="text-[10px] text-slate-400 font-medium">Influencer</span>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <div class="max-w-sm">
-                                            <p class="truncate text-slate-600">The contract looks great! We will proceed with the escrow payment right away.</p>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-400 text-xs whitespace-nowrap">Mar 24, 09:15 AM</td>
-                                    <td class="px-6 py-4 text-right">
-                                        <div class="flex items-center justify-end gap-2 text-xs">
-                                            <button class="bg-white border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 font-medium px-3 py-1.5 rounded-lg transition shadow-sm">Review</button>
-                                            <button class="p-1.5 text-slate-400 hover:text-orange-500 hover:bg-orange-50 rounded-lg transition tooltip" title="Flag manually"><i data-feather="flag" class="w-4 h-4"></i></button>
-                                        </div>
+                                @empty
+                                <tr>
+                                    <td colspan="5" class="px-6 py-12 text-center text-slate-500">
+                                        <i data-feather="check-circle" class="w-12 h-12 mx-auto text-emerald-400 mb-4 opacity-50"></i>
+                                        <p class="text-lg font-medium">All caught up!</p>
+                                        <p class="text-sm mt-1">There are no messages matching the criteria.</p>
                                     </td>
                                 </tr>
-
-                                <tr class="bg-orange-50/20 hover:bg-orange-50/40 transition-colors border-l-4 border-l-orange-400 group">
-                                    <td class="px-6 py-4">
-                                        <div class="flex flex-col">
-                                            <span class="font-semibold text-slate-900">TrendSetter</span>
-                                            <span class="text-[10px] text-slate-400 font-medium">Influencer</span>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <div class="flex flex-col">
-                                            <span class="font-semibold text-slate-900">Unknown Brand</span>
-                                            <span class="text-[10px] text-slate-400 font-medium">Brand Account</span>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <div class="flex items-start gap-2 max-w-sm">
-                                            <i data-feather="alert-triangle" class="w-4 h-4 text-orange-500 shrink-0 mt-0.5" title="User reported"></i>
-                                            <p class="truncate text-slate-800">You need to send me the product first. Add me on telegram @trendsetter...</p>
-                                        </div>
-                                    </td>
-                                    <td class="px-6 py-4 text-slate-400 text-xs whitespace-nowrap">Mar 23, 11:30 PM</td>
-                                    <td class="px-6 py-4 text-right">
-                                        <div class="flex items-center justify-end gap-2 text-xs">
-                                            <button class="bg-white border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 font-medium px-3 py-1.5 rounded-lg transition shadow-sm">Review</button>
-                                            <button class="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition tooltip"><i data-feather="trash-2" class="w-4 h-4"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
+                                @endforelse
 
                             </tbody>
                         </table>
